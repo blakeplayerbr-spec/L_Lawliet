@@ -140,20 +140,25 @@ void main(){
     int buscaMed(String nomeMed[], int total, String Medprocurado){ 
         int ini = 0;
         int fim = total - 1;
+        boolean achou = true;
+        int meio = 0;
 
-        while (ini <= fim) {
-            int meio = (ini + fim) / 2;
-            int comparacao = Medprocurado.compareToIgnoreCase(nomeMed[meio]);
-
-            if (comparacao == 0) {
-                 return meio; 
-            } else if (comparacao < 0) {
-                   fim = meio - 1; 
-            } else { 
-                    ini = meio + 1; }
+        while (ini <= fim && !achou) {
+            meio = (ini + fim) / 2;
+            if (nomeMed[meio].equalsIgnoreCase(Medprocurado)){
+                achou = true;
+            } else if (Medprocurado.compareToIgnoreCase(nomeMed[meio]) < 0) {
+                fim = meio -1;
+            } else {
+                ini = meio + 1;
+            }
+             if (achou) {
+                 return meio;
+             } else {
+                 return -1;
+             }
         }
-         return -1; 
-    }
+                
 
 
 
