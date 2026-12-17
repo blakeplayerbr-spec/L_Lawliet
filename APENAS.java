@@ -140,7 +140,7 @@ void main(){
     int buscaMed(String nomeMed[], int total, String Medprocurado){ 
         int ini = 0;
         int fim = total - 1;
-        boolean achou = true;
+        boolean achou = false;
         int meio = 0;
 
         while (ini <= fim && !achou) {
