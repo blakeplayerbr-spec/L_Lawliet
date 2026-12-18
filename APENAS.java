@@ -127,7 +127,7 @@ void main(){
             return;
         }
         IO.println("\n    MEDICAMENTOS EM ESTOQUE   \n");
-        IO.println(" Nome - Quantidade - Situação");
+        IO.println(" Nome - Quantidade - Situação\n");
         for (int i=0; i < total; i++){  
             String situacao;
              if (QuantEst[i] < 10){
