@@ -17,9 +17,9 @@ void main(){
                 break;
             case 3:
              if (TotalCadastrado == 0) {
-                IO.println("Nenhum medicamento cadastrado no momento.");
+                IO.println("\n Nenhum medicamento cadastrado no momento.");
              } else {
-                 String Medprocurado = IO.readln("Informe o nome do medicamento que deseja buscar: ");
+                 String Medprocurado = IO.readln("\n Informe o nome do medicamento que deseja buscar: ");
                
                  int indice = buscaMed(nomeMed, TotalCadastrado, Medprocurado);                                
                  if (indice != -1) {
@@ -29,7 +29,7 @@ void main(){
                     } else {
                         situacao = "Disponível em Estoque";
                     }
-                    IO.println("\n    MEDICAMENTO ENCONTRADO    ");
+                    IO.println("\n    MEDICAMENTO ENCONTRADO    \n");
                     
                     IO.println("Nome: " + nomeMed[indice]);
                     IO.println("Quantidade em Estoque: " + QuantEst[indice]);
@@ -41,10 +41,10 @@ void main(){
             break;
            
             case 4 : 
-             IO.println(" Encerrando programa...\n Até logo");
+             IO.println("\n Encerrando programa...\n Até logo");
              break;
             default :
-            IO.println("Opção Inválida, tente Novamente!");
+            IO.println("\n Opção Inválida, tente Novamente!");
 
         }
     } while (escolha != 4);
@@ -64,16 +64,16 @@ void main(){
         int Cads(String nomeMed[], int QuantEst[], int totalAtual){
         int espacoDisp = 20 - totalAtual;
         if (espacoDisp <=0){
-            IO.println("Limite Máximo de 20 medicamentos cadastrados atingido ");
+            IO.println("\n Limite Máximo de 20 medicamentos cadastrados atingido ");
             return totalAtual;
         }
         int quantCads = 0;
 
         do{
 
-         quantCads = Integer.parseInt(IO.readln("Quantos medicamentos deseja cadastrar (1 a " + espacoDisp + " ) ? "));
+         quantCads = Integer.parseInt(IO.readln("\n Quantos medicamentos deseja cadastrar (1 a " + espacoDisp + " ) ? "));
          if (quantCads < 1 || quantCads > espacoDisp){
-            IO.println("Valor inválido, digite um número entre 1 e " + espacoDisp + " !");
+            IO.println("\n Valor inválido, digite um número entre 1 e " + espacoDisp + " !");
          }
         } while (quantCads < 1 || quantCads > espacoDisp);
         
@@ -95,9 +95,9 @@ void main(){
 
             int quant = -1;
             do {
-                quant = Integer.parseInt(IO.readln("Quantidade em estoque, deve ser obrigatoriamente uma quantia entre 0 e 500: "));
+                quant = Integer.parseInt(IO.readln("\n Quantidade em estoque, deve ser obrigatoriamente uma quantia entre 0 e 500: "));
                 if (quant <0 || quant > 500)  
-                    IO.print("Quantidade inválida, a quantidade deve estar entre 0 e 500:\n ");
+                    IO.print("\n Quantidade inválida, a quantidade deve estar entre 0 e 500:\n ");
             } while (quant <0 || quant > 500);
             nomeMed[i] = medicamento;
             QuantEst[i] = quant;
@@ -126,7 +126,7 @@ void main(){
             IO.println("\n Nenhum medicamento cadastrado até o momento. ");
             return;
         }
-        IO.println("    MEDICAMENTOS EM ESTOQUE   ");
+        IO.println("\n    MEDICAMENTOS EM ESTOQUE   \n");
         IO.println(" Nome - Quantidade - Situação");
         for (int i=0; i < total; i++){  
             String situacao;
